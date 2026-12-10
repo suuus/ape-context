@@ -254,7 +254,9 @@ fingerprint, optionally compiles `.github/isee/execution-manifest.json`, writes
 `.github/context-ratification.md`, and persists `decision_records`,
 `structure_records`, `execution_manifest`, and `context_ratification`. Revise
 reopens the selected phase; Stop leaves drafts inactive. Workflow approval is
-not specialist certification.
+not specialist certification, and ratification is not `isee approve`, which
+approves a single execution plan. A newly compiled manifest makes any earlier
+ISEE preflight stale.
 
 ### Phase 14: EVIDENCE, FEEDBACK & FOLLOW-UP → `ctx-feedback`
 **Invoke skill:** `context-feedback`

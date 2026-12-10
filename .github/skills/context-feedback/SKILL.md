@@ -40,5 +40,8 @@ python3 <context_artifacts.py> sanitize \
    structures, manifest, and Evidence. Use
    `chore: configure enterprise context layer via context-wizard`.
    Decline means `do not commit`. Never push without separate `push permission`.
-8. Remove draft; report validation, paths, and bindings.
+8. Remove draft; report validation, paths, and bindings. When the `isee` CLI
+   is available, name the next steps: `isee init` (adds the ISEE Copilot hooks
+   in `.github/hooks/isee.json`) and `isee preflight --summary` before the
+   first governed change.
 Always name the persisted Evidence key literally as `context_evidence`.

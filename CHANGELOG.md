@@ -5,6 +5,14 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/) and
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- Distinguish ratification from `isee approve`, note that a newly compiled
+  manifest makes an ISEE preflight stale, and point to `isee init` and
+  `isee preflight --summary` after the wizard finishes.
+
 ## [0.1.0] - 2026-10-02
 
 ### Added

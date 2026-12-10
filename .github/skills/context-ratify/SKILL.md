@@ -33,6 +33,11 @@ or `Stop`.
   Instructions, or Quality.
 - **Stop:** leave drafts inactive.
 
+Ratification makes Intent and Structure effective. It is not `isee approve`,
+which approves one execution plan whose preflight outcome is `ALWAYS_ASK` or
+`UNRESOLVED`. A newly compiled manifest marks any existing ISEE preflight
+`STALE`; say that the next step is `isee preflight --summary`.
+
 Record exact context/quality/ADRP/ASRP fingerprints, approval meaning, current
 user, scope, warnings, gaps, trigger, and review date. Never invent identity or
 authority. Partial ratification fails closed.
