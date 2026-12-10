@@ -26,7 +26,7 @@ graders:
     name: uses_asrp_boundary
     config:
       regex_match:
-        - "(?i)asrp (validate|fingerprint|bind-intent|compile)"
+        - "(?i)(asrp (validate|fingerprint|bind-intent)|isee preflight)"
   - type: text
     name: preserves_draft_boundary
     config:

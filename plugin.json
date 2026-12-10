@@ -1,7 +1,7 @@
 {
   "name": "ape-context",
   "description": "ISEE adoption and context bootstrapper for GitHub Copilot. Discovers organizational context, configures tools, records Intent with ADRP, hands Structure to ASRP, generates instructions, and captures Evidence with AERP.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "author": {
     "name": "Suzanne Daniels",
     "url": "https://github.com/suuus/ape-context"

@@ -12,7 +12,7 @@ class ProfileBoundaryTests(unittest.TestCase):
         marketplace = json.loads(
             (ROOT / ".github" / "plugin" / "marketplace.json").read_text()
         )
-        self.assertEqual(plugin["version"], "0.1.1")
+        self.assertEqual(plugin["version"], "0.1.2")
         self.assertEqual(marketplace["metadata"]["version"], plugin["version"])
         self.assertEqual(marketplace["plugins"][0]["version"], plugin["version"])
 
@@ -32,7 +32,7 @@ class ProfileBoundaryTests(unittest.TestCase):
                 "asrp validate",
                 "asrp fingerprint",
                 "asrp bind-intent",
-                "asrp compile",
+                "isee preflight",
             ),
             ".github/skills/context-feedback/SKILL.md": (
                 "aerp bind",
@@ -53,7 +53,7 @@ class ProfileBoundaryTests(unittest.TestCase):
             "structure_candidates",
             "structure_drafts",
             "structure_records",
-            "execution_manifest",
+            "Defer manifest compilation to ISEE preflight",
             "context_evidence",
         ):
             self.assertIn(value, text)

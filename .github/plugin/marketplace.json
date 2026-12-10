@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "Ape Context — ISEE adoption and context bootstrapper for GitHub Copilot.",
-    "version": "0.1.1"
+    "version": "0.1.2"
   },
   "plugins": [
     {
       "name": "ape-context",
       "description": "ISEE adoption and context bootstrapper. Discovers context, configures tools, records ADRP Intent, hands Structure to ASRP, generates Copilot instructions, and captures AERP Evidence.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "source": "."
     }
   ]

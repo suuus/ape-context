@@ -12,7 +12,11 @@ Load `decision_candidates`, `decision_sources`, and intent. Ordinary facts and
 constraints are not decisions. Location proves provenance, not authority.
 
 For candidates present statement, standing, alternatives, four-domain trade-offs,
-autonomy, gaps, review trigger; ask `Draft`, `Revise`, or `Skip`. Draft canonical
+autonomy, gaps, review trigger, and a proposed `execution_contract`. Reuse exact
+ASRP gate and Evidence requirement IDs where known; use `unresolved` rather than
+inventing mappings. Use `no_additional_controls` only with a reasoned basis.
+Treat LLM matching as a proposal, not legal or compliance certification. Ask
+`Draft`, `Revise`, or `Skip`. Draft canonical
 `ape-decision-record/v1` at `.github/decisions/drafts/<id>.json` with stable ID,
 UUID/version, provenance, authority, lifecycle, relationships, and
 `ratification:null`. Never invent missing data.

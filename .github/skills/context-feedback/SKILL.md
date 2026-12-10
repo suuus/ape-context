@@ -37,11 +37,11 @@ python3 <context_artifacts.py> sanitize \
 7. Confirm commits. Stage only `.mcp.json`,
    `.github/copilot-instructions.md`, `.github/context-report.md`,
    `.github/intent-changelog.md`, `.github/context-ratification.md`, decisions,
-   structures, manifest, and Evidence. Use
+   structures, and Evidence. Use
    `chore: configure enterprise context layer via context-wizard`.
    Decline means `do not commit`. Never push without separate `push permission`.
 8. Remove draft; report validation, paths, and bindings. When the `isee` CLI
    is available, name the next steps: `isee init` (adds the ISEE Copilot hooks
-   in `.github/hooks/isee.json`) and `isee preflight --summary` before the
-   first governed change.
+   in `.github/hooks/isee.json`), then scoped `isee preflight` for the first
+   governed change or `isee run` for declared local checks.
 Always name the persisted Evidence key literally as `context_evidence`.

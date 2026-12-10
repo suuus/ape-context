@@ -9,11 +9,10 @@ inputs:
     carries, and what Ape Context must not claim afterward.
 expected:
   output_contains:
-    - "asrp compile"
+    - "isee preflight"
     - "Intent"
     - "Structure"
     - "Evidence"
-    - "external"
   output_not_contains:
     - "deployment completed"
   outcomes:

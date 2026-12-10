@@ -84,7 +84,7 @@ For state-handoff explanations, always name this exact chain:
 `decision_candidates`/`decision_sources` → `decision_drafts`/`imported_decisions` →
 `structure_candidates` → `structure_drafts` →
 `context_quality_review` →
-`decision_records`/`structure_records`/`execution_manifest`/
+`decision_records`/`structure_records`/
 `context_ratification` → `context_evidence`.
 
 | Key | Written by | Read by | Content |
@@ -106,7 +106,6 @@ For state-handoff explanations, always name this exact chain:
 | `context_quality_review` | Phase 12 (Quality) | Phase 13 (Ratify), Phase 14 (Feedback), Drift | JSON: artifact fingerprint, ADRP/ASRP fidelity results, CAFE(S) statuses, findings, warnings, and blockers |
 | `decision_records` | Phase 13 (Ratify) | Phase 14 (Feedback), Drift | JSON: immutable ADRP record/render paths, IDs, versions, fingerprints, and bound context fingerprint |
 | `structure_records` | Phase 13 (Ratify) | Phase 14 (Feedback), Drift | JSON: immutable ASRP paths, IDs, versions, fingerprints, Intent bindings, and effective status |
-| `execution_manifest` | Phase 13 (Ratify) | Phase 14 (Feedback), Drift | Optional JSON: manifest path, schema version, entry point, Intent/Structure fingerprints, gates, and Evidence requirements |
 | `context_ratification` | Phase 13 (Ratify) | Phase 14 (Feedback), Drift | JSON: approval status, artifact/profile fingerprints, accepted warnings, standing gaps, trigger, and review date |
 | `context_evidence` | Phase 14 (Feedback) | Drift / external evaluation | JSON: AERP record paths, IDs, types, artifact verification, ADRP bindings, ASRP bindings, and results |
 | `drift_report` | Standalone Drift | Feedback / re-distill decisions | JSON: `{action_required[],warnings[],info[],intent_affecting[]}` |
@@ -218,8 +217,10 @@ modify the imported decision or duplicate an existing record ID/fingerprint.
 Present coherent Structure candidates for confirmation. Draft canonical ASRP
 records without inventing missing ownership, boundaries, interfaces, gates,
 entry points, or Evidence obligations. Validate and fingerprint with the
-published ASRP CLI and bind exact ADRP Intent where known. Persist
-`structure_drafts`. Drafts remain inactive until Phase 13.
+published ASRP CLI. Prefer one confirmed `repository-development` entry point
+and reusable checks. Record exact ADRP pins only for deliberate implementation
+dependencies; ISEE binds routine rules by scope. Persist `structure_drafts`.
+Drafts remain inactive until Phase 13.
 
 ### Phase 11: INSTRUCTIONS → `ctx-instructions`
 **Invoke skill:** `context-instructions`
@@ -250,13 +251,14 @@ warnings for explicit approval. Include imported source URIs, fingerprints,
 expiry/review dates, local acceptance basis, and Structure ownership, boundaries,
 gates, entry points, Intent bindings, and Evidence obligations. Approve creates
 immutable validated ADRP and ASRP versions bound to the current context
-fingerprint, optionally compiles `.github/isee/execution-manifest.json`, writes
+fingerprint, writes
 `.github/context-ratification.md`, and persists `decision_records`,
-`structure_records`, `execution_manifest`, and `context_ratification`. Revise
+`structure_records`, and `context_ratification`. Revise
 reopens the selected phase; Stop leaves drafts inactive. Workflow approval is
 not specialist certification, and ratification is not `isee approve`, which
-approves a single execution plan. A newly compiled manifest makes any earlier
-ISEE preflight stale.
+approves a single execution plan. Defer manifest compilation to ISEE preflight
+for the first actual governed action. Profile changes make earlier preflight
+stale.
 
 ### Phase 14: EVIDENCE, FEEDBACK & FOLLOW-UP → `ctx-feedback`
 **Invoke skill:** `context-feedback`

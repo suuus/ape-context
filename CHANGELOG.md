@@ -5,6 +5,13 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/) and
 [Semantic Versioning](https://semver.org/).
 
+## [0.1.2] - 2026-12-10
+
+### Changed
+
+- Prefer reusable development Structure and defer scoped execution manifests
+  to ISEE preflight when there is an actual action to govern.
+
 ## [0.1.1] - 2026-12-10
 
 ### Changed

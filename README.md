@@ -82,7 +82,7 @@ silently modifies the machine.
 | 10 | Structure | `context-structure` | ASRP | Validated Structure drafts |
 | 11 | Instructions | `context-instructions` | Execution | Generated Enterprise Context |
 | 12 | Quality | `context-quality` | Evidence / CAFE(S) | Context and profile-fidelity review |
-| 13 | Ratify | `context-ratify` | Human gate | Immutable ADRP/ASRP records and optional execution manifest |
+| 13 | Ratify | `context-ratify` | Human gate | Immutable ADRP/ASRP records |
 | 14 | Feedback | `context-feedback` | AERP | Bound Evidence, report, follow-up, and commit offer |
 
 The setup-plan approval at Phase 4 is not ratification. Phase 13 approves the
@@ -135,11 +135,6 @@ adrp fingerprint --target decision.json
 
 asrp validate structure.json
 asrp bind-intent structure.json decision.json --output structure.bound.json
-asrp compile .github/structures \
-  --scope "production deployments" \
-  --entry-point production-deployment \
-  --output .github/isee/execution-manifest.json
-
 aerp validate evidence.json
 aerp bind evidence.json decision.json --output evidence.intent.json
 aerp bind-structure evidence.intent.json structure.json \
@@ -149,6 +144,20 @@ aerp verify evidence.isee.json --artifact-root .
 
 A missing or failing helper or profile CLI blocks the dependent phase. The
 agent never substitutes a prose-only success.
+
+At ratification, review the exact ADRP execution contract: map obligations to
+existing ASRP gates and Evidence requirements where possible, or explicitly
+justify no additional controls. Leave unresolved contracts in draft. A new
+Intent record does not by itself require new Structure.
+
+Use `asrp bind-intent` only for deliberate exact dependencies. For
+ordinary development, confirm one `repository-development` entry point and
+reuse its checks. ISEE preflight resolves active Intent by scope when the
+first actual action is requested; adoption does not precompile a runtime plan.
+
+Ape Context setup does not install Git commit hooks. Teams using the ISEE
+0.4.0 source CLI can separately [opt in to staged pre-commit checks](https://github.com/suuus/isee/blob/main/docs/REGULAR_COPILOT.md#opt-in-to-the-hook)
+after onboarding. Enabling the hook does not ratify Intent or approve work.
 
 ## ISEE and CAFE(S)
 
@@ -210,7 +219,7 @@ waza --no-update-check run evals/context-wizard-agent/eval.yaml --no-summary
 
 ## Status
 
-Ape Context `0.1.1` is an alpha implementation for governed repository
+Ape Context `0.1.2` is an alpha implementation for governed repository
 onboarding and ISEE adoption. It does not itself establish organizational
 authority, architecture fitness, regulatory compliance, producer identity, or
 permission to execute.
