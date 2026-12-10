@@ -24,7 +24,9 @@ that approval is not specialist certification. Ask `Approve`, `Revise`, or
 
 - **Approve:** ask review date; fingerprint context. Require explicit human
   confirmation of every proposed execution contract. Run `adrp ratify
-  --confirm-execution-contract` and render
+  --confirm-execution-contract` (add `--ratifier-domain` for records with a
+  `governance` block; the ratifier must be outside the proposing domain and
+  `expires_at` must be set) and render
   new immutable decision versions. Create confirmed immutable ASRP versions,
   run `asrp validate`, `asrp bind-intent` only for confirmed exact pins, and
   `asrp fingerprint`. For an Intent-only change, keep existing Structure unless

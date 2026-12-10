@@ -36,6 +36,12 @@ alternatives, trade-offs, or Evidence requirements remain gaps.
    exact generated context fingerprint.
 8. `context-feedback` binds resulting AERP Evidence to those exact ADRP records.
 
+When Intent comes from several authorities (business, security, legal,
+regulators), use ADRP's optional `governance` block and a meta-spine registry.
+Imports then add `--registry .github/decisions` and governed ratifications add
+`--ratifier-domain`. See
+[ADRP Federated Intent](https://github.com/suuus/adrp/blob/main/docs/FEDERATION.md).
+
 ## Required CLI operations
 
 ```bash
