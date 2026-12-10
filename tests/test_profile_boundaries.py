@@ -12,7 +12,7 @@ class ProfileBoundaryTests(unittest.TestCase):
         marketplace = json.loads(
             (ROOT / ".github" / "plugin" / "marketplace.json").read_text()
         )
-        self.assertEqual(plugin["version"], "0.1.0")
+        self.assertEqual(plugin["version"], "0.1.1")
         self.assertEqual(marketplace["metadata"]["version"], plugin["version"])
         self.assertEqual(marketplace["plugins"][0]["version"], plugin["version"])
 

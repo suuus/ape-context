@@ -7,7 +7,7 @@ description: >-
   helper, ask_user, confirmed git/GitHub.
 license: MIT
 metadata:
-  version: 0.1.0
+  version: 0.1.1
   user-invocable: true
 ---
 

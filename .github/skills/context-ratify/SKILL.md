@@ -7,7 +7,7 @@ description: >-
   REQUIRES: passing quality. INVOKES: ask_user, profile CLIs, helper, state.
 license: MIT
 metadata:
-  version: 0.1.0
+  version: 0.1.1
   user-invocable: true
 ---
 

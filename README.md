@@ -210,7 +210,7 @@ waza --no-update-check run evals/context-wizard-agent/eval.yaml --no-summary
 
 ## Status
 
-Ape Context `0.1.0` is an alpha implementation for governed repository
+Ape Context `0.1.1` is an alpha implementation for governed repository
 onboarding and ISEE adoption. It does not itself establish organizational
 authority, architecture fitness, regulatory compliance, producer identity, or
 permission to execute.
